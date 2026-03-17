@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Shastika Admin Dashboard</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global air exports Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="theme-color" content="#001f3f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial}
@@ -62,6 +65,30 @@ th{color:#39ff9f;text-align:left}
 /* BUTTON */
 button{padding:8px 14px;border:none;border-radius:8px;cursor:pointer}
 .del{background:#ff5c5c;color:#fff}
+
+/* MOBILE MENU */
+.mobile-header{display:none;align-items:center;padding:15px 20px;background:rgba(255,255,255,0.06);gap:15px}
+.menu-toggle{background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:0}
+.mobile-header h2{margin:0;font-size:20px}
+.back-btn{background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:0}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+  body{flex-direction:column}
+  .mobile-header{display:flex}
+  .sidebar{
+    position:fixed;left:-250px;top:0;height:100vh;width:250px;z-index:999;
+    transition:left 0.3s ease;padding-top:70px
+  }
+  .sidebar.open{left:0}
+  .main{padding:20px;margin-top:60px}
+  .cards{grid-template-columns:1fr}
+  table{font-size:12px}
+  th,td{padding:8px}
+  h1{font-size:24px}
+  .section.active .back-btn{display:inline-block}
+  .section .back-btn{display:none}
+}
 </style>
 </head>
 
@@ -77,9 +104,15 @@ button{padding:8px 14px;border:none;border-radius:8px;cursor:pointer}
   </div>
 </div>
 
+<!-- MOBILE HEADER -->
+<div class="mobile-header">
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  <h2>GLOBAL</h2>
+</div>
+
 <!-- SIDEBAR -->
 <div class="sidebar">
-  <h2>SHASTIKA</h2>
+  <h2>GLOBAL</h2>
   <a onclick="show('dashboard',this)" class="active">Dashboard</a>
   <a onclick="show('messages',this)">Contact Messages</a>
   <a onclick="show('enquiries',this)">Product Enquiries</a>
@@ -92,7 +125,7 @@ button{padding:8px 14px;border:none;border-radius:8px;cursor:pointer}
 
 <!-- DASHBOARD -->
 <div id="dashboard" class="section active">
-  <h1>Dashboard</h1>
+  <h1><button class="back-btn" onclick="goBack()">←</button> Dashboard</h1>
   <div class="cards">
     <div class="card"><h3>Messages</h3><span id="mCount">0</span></div>
     <div class="card"><h3>Enquiries</h3><span id="eCount">0</span></div>
@@ -101,7 +134,7 @@ button{padding:8px 14px;border:none;border-radius:8px;cursor:pointer}
 
 <!-- CONTACT MESSAGES -->
 <div id="messages" class="section">
-  <h1>Contact Messages</h1>
+  <h1><button class="back-btn" onclick="goBack()">←</button> Contact Messages</h1>
   <table>
     <thead>
       <tr>
@@ -115,7 +148,7 @@ button{padding:8px 14px;border:none;border-radius:8px;cursor:pointer}
 
 <!-- PRODUCT ENQUIRIES -->
 <div id="enquiries" class="section">
-  <h1>Product Enquiries</h1>
+  <h1><button class="back-btn" onclick="goBack()">←</button> Product Enquiries</h1>
   <table>
     <thead>
       <tr>
@@ -172,6 +205,22 @@ function show(id,el){
   document.getElementById(id).classList.add("active");
   document.querySelectorAll(".sidebar a").forEach(a=>a.classList.remove("active"));
   el.classList.add("active");
+  closeMobileMenu();
+}
+
+/* ===== MOBILE MENU TOGGLE ===== */
+function toggleMenu(){
+  document.querySelector(".sidebar").classList.toggle("open");
+}
+
+/* ===== CLOSE MOBILE MENU ===== */
+function closeMobileMenu(){
+  document.querySelector(".sidebar").classList.remove("open");
+}
+
+/* ===== GO BACK ===== */
+function goBack(){
+  show('dashboard',document.querySelector('.sidebar a:first-of-type'));
 }
 
 /* ===== LOAD MESSAGES ===== */

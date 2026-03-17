@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shastika Global | Premium Cavendish Banana</title>
+    <title>Global Air Tech | Premium Cavendish Banana</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -14,8 +14,7 @@
 }
 
         body { 
-            <body style="background:url('{{ url_for('static', filename='images/background.webp') }}') no-repeat center center fixed; background-size:cover;"> 
-            no-repeat center center fixed; 
+            background: url('{{ url_for('static', filename='images/background.webp') }}') no-repeat center center fixed; 
             background-size: cover; 
             background-color: #001f3f; 
         }
@@ -106,14 +105,110 @@ select.custom-input option:checked {
             z-index: 50;
         }
         
+        @media (max-width: 768px) {
+            body {
+                padding-top: 0;
+            }
+            
+            main {
+                margin-top: 0 !important;
+                padding: 20px 16px !important;
+            }
+            
+            .flex.flex-col.lg\:flex-row {
+                flex-direction: column !important;
+                gap: 20px !important;
+            }
+            
+            .glass-shell-stage {
+                max-width: 100% !important;
+                height: 380px !important;
+                margin: 40px auto 20px !important;
+            }
+            
+            .product-seated {
+                width: 80% !important;
+            }
+            
+            .glass-form-card {
+                padding: 20px !important;
+                margin-top: 20px;
+            }
+            
+            .w-full.lg\:w-5\/12 {
+                width: 100% !important;
+            }
+            
+            .w-full.lg\:w-7\/12 {
+                width: 100% !important;
+            }
+            
+            .back-btn {
+                top: 140px !important;
+                left: 16px !important;
+                padding: 8px 12px !important;
+                font-size: 0.75rem !important;
+                z-index: 1000;
+            }
+            
+            .floating-icons {
+                bottom: 100px !important;
+                right: 12px !important;
+            }
+            
+            .float-btn {
+                width: 48px !important;
+                height: 48px !important;
+                font-size: 20px !important;
+            }
+            
+            .navbar {
+                position: sticky;
+                top: 0;
+                z-index: 999;
+            }
+            
+            .text-7xl, .text-9xl {
+                font-size: 2.5rem !important;
+            }
+            
+            .text-6xl, .text-8xl {
+                font-size: 1.8rem !important;
+            }
+            
+            .grid.grid-cols-1.md\:grid-cols-2 {
+                grid-template-columns: 1fr !important;
+                gap: 16px !important;
+            }
+            
+            .highlight-card {
+                padding: 1rem !important;
+            }
+            
+            h1 {
+                font-size: 1.5rem !important;
+                margin-bottom: 12px !important;
+            }
+            
+            .custom-input {
+                padding: 10px 12px !important;
+                font-size: 0.85rem !important;
+            }
+            
+            button[type="submit"] {
+                padding: 12px !important;
+                font-size: 0.8rem !important;
+            }
+        }
     </style>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
 </head>
 <body class="inner-page">
 <nav class="navbar">
     <a href="#" class="logo-container">
-        <img src="{{ url_for('static', filename='images/logo.webp') }}"loading="lazy">
-        <span>SHASTIKA</span>
+  <img src="{{ url_for('static', filename='images/Global_logo.webp') }}">
+  <span class="logo-text">GLOBAL AIR TECH</span>
+</a>
     </a>
     <div class="menu-toggle" aria-label="Open Menu">☰</div>
     <div class="nav-links">
@@ -149,8 +244,14 @@ select.custom-input option:checked {
 
     </div>
   </nav>
-    <nav class="p-6 max-w-7xl mx-auto flex justify-between items-center relative z-50">
-        <div class="text-2xl font-black tracking-tighter uppercase">
+
+  <!-- BACK BUTTON - FIXED POSITION -->
+  <a href="/home" style="position: fixed; top: 24px; left: 24px; z-index: 9999; background: linear-gradient(to right, #16a34a, #22c55e); padding: 12px 24px; border-radius: 999px; color: white; font-weight: bold; display: flex; align-items: center; gap: 12px; text-decoration: none; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3); transition: all 0.3s ease;">
+    <i class="fas fa-chevron-left" style="font-size: 20px;"></i>
+    <span style="font-size: 18px;">Back</span>
+  </a>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
             <span class="font-light text-green-300 italic"></span>
         </div>
     </nav>
@@ -172,7 +273,7 @@ select.custom-input option:checked {
                             </svg>
                             <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center p-3 shadow-2xl z-10">
                                 <div class="w-full h-full animate-[spin_8s_linear_infinite]">
-                                    <img src="{{ url_for('static', filename='images/logo.webp') }}" class="w-full h-full object-contain scale-110" alt="Logo">
+                                    <img src="{{ url_for('static', filename='images/Global_logo.webp') }}" class="w-full h-full object-contain scale-110" alt="Logo">
                                 </div>
                             </div>
                         </div>
@@ -278,7 +379,7 @@ select.custom-input option:checked {
 <div class="floating-icons">
 
   <!-- Chatbot -->
-  <a href="/chatbot" class="float-btn chat-btn" title="Chat with us">
+  <a href="https://chatbot-e99e.onrender.com" class="float-btn chat-btn" title="Chat with us">
     <i class="fa-solid fa-robot"></i>
   </a>
 

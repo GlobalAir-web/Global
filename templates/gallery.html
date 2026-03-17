@@ -1,6 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#001f3f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Photo Gallery</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
 </head>
@@ -11,8 +16,8 @@
 <!-- NAVBAR (copy your navbar here) -->
 <nav class="navbar">
     <a href="#" class="logo-container">
-        <img src="{{ url_for('static', filename='images/logo.webp') }}"loading="lazy">
-        <span>SHASTIKA</span>
+        <img src="{{ url_for('static', filename='images/Global_logo.webp') }}"loading="lazy">
+        
     </a>
     <div class="menu-toggle" aria-label="Open Menu">☰</div>
     <div class="nav-links">
@@ -68,10 +73,11 @@
         <img src="{{ url_for('static', filename='images/Photo_4.webp') }}" onclick="openGalleryModal(this)">
         <img src="{{ url_for('static', filename='images/Photo_5.webp') }}" onclick="openGalleryModal(this)">
         <img src="{{ url_for('static', filename='images/Photo_6.webp') }}" onclick="openGalleryModal(this)">
-
-      </div>
-    </div>
-
+        <img src="{{ url_for('static', filename='images/Photo_7.webp') }}" onclick="openGalleryModal(this)">
+        <img src="{{ url_for('static', filename='images/Photo_8.webp') }}" onclick="openGalleryModal(this)">
+        <img src="{{ url_for('static', filename='images/Photo_9.webp') }}" onclick="openGalleryModal(this)">
+</div>
+</div>
     <!-- RIGHT BUTTON -->
     <button class="gallery-btn right" onclick="moveGallery(1)">›</button>
 
@@ -83,7 +89,7 @@
 <div class="floating-icons">
 
   <!-- Chatbot -->
-  <a href="/chatbot" class="float-btn chat-btn" title="Chat with us">
+  <a href="https://chatbot-e99e.onrender.com" class="float-btn chat-btn" title="Chat with us">
     <i class="fa-solid fa-robot"></i>
   </a>
 

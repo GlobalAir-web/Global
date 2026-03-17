@@ -1,132 +1,220 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="theme-color" content="#001f3f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Certifications & Awards</title>
 
 <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+.awards-page {
+  min-height: 100vh;
+  padding: 120px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.awards-page h2 {
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: #000;
+  margin-bottom: 40px;
+  text-align: center;
+  padding: 14px 32px;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+/* CERTIFICATE CARD */
+.cert-card-wrap {
+  width: 100%;
+  max-width: 680px;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-card-wrap:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+}
+
+.cert-card-wrap img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+  object-fit: contain;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.cert-label {
+  font-family: "Cinzel", serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #000;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+/* MODAL */
+#galleryModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#galleryModal.active {
+  display: flex;
+}
+
+#galleryModal img {
+  max-width: 88vw;
+  max-height: 82vh;
+  border-radius: 14px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+}
+
+.modal-close-btn {
+  position: fixed;
+  top: 24px;
+  right: 32px;
+  font-size: 36px;
+  color: white;
+  cursor: pointer;
+  background: none;
+  border: none;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.modal-close-btn:hover {
+  transform: scale(1.2);
+}
+
+@media (max-width: 600px) {
+  .cert-card-wrap {
+    padding: 16px;
+    border-radius: 18px;
+  }
+}
+</style>
 
 </head>
-
 
 <body class="inner-page">
 
 <!-- NAVBAR -->
 <nav class="navbar">
-
-<a href="#" class="logo-container">
-<img src="{{ url_for('static', filename='images/logo.webp') }}" loading="lazy">
-<span>SHASTIKA</span>
-</a>
-
-<div class="menu-toggle" aria-label="Open Menu">☰</div>
-
-<div class="nav-links">
-
-<a href="/home">HOME</a>
-
-<div class="nav-dropdown">
-
-<a href="#" class="dropbtn">PRODUCTS ▾</a>
-
-<div class="dropdown-menu">
-
-<a href="/product/tendercoconut">Tender Coconut</a>
-<a href="/product/greencoconut">Green Coconut</a>
-<a href="/product/huskedcoconut">Husked Coconut</a>
-<a href="/product/semihuskedcoconut">Semi-Husked Coconut</a>
-<a href="/product/dehusked">Dehusked Coconut</a>
-<a href="/product/freshorganic">Fresh Organic Coconut</a>
-<a href="/product/tomato">Tomato</a>
-<a href="/product/watermelon">Watermelon</a>
-<a href="/product/blackwatermelon">Black Diamond Watermelon</a>
-<a href="/product/yellowpumpkin">Yellow Pumpkin</a>
-<a href="/product/whitepumpkin">White Pumpkin</a>
-<a href="/product/yellowcucumber">Yellow Cucumber</a>
-<a href="/product/banana">Cavendish Banana</a>
-<a href="/product/babybanana">Baby Banana</a>
-<a href="/product/nendranbanana">Nendran Banana</a>
-<a href="/product/redbanana">Red Banana</a>
-
-</div>
-</div>
-
-<a href="/countries">COUNTRIES</a>
-<a href="/awards">AWARDS</a>
-<a href="/team">OUR TEAM</a>
-<a href="/contact">CONTACT US</a>
-
-</div>
-
+  <a href="#" class="logo-container">
+    <img src="{{ url_for('static', filename='images/Global_logo.webp') }}" loading="lazy">
+  </a>
+  <div class="menu-toggle" aria-label="Open Menu">☰</div>
+  <div class="nav-links">
+    <a href="/home">HOME</a>
+    <div class="nav-dropdown">
+      <a href="#" class="dropbtn">PRODUCTS ▾</a>
+      <div class="dropdown-menu">
+        <a href="/product/tendercoconut">Tender Coconut</a>
+        <a href="/product/greencoconut">Green Coconut</a>
+        <a href="/product/huskedcoconut">Husked Coconut</a>
+        <a href="/product/semihuskedcoconut">Semi-Husked Coconut</a>
+        <a href="/product/dehusked">Dehusked Coconut</a>
+        <a href="/product/freshorganic">Fresh Organic Coconut</a>
+        <a href="/product/tomato">Tomato</a>
+        <a href="/product/watermelon">Watermelon</a>
+        <a href="/product/blackwatermelon">Black Diamond Watermelon</a>
+        <a href="/product/yellowpumpkin">Yellow Pumpkin</a>
+        <a href="/product/whitepumpkin">White Pumpkin</a>
+        <a href="/product/yellowcucumber">Yellow Cucumber</a>
+        <a href="/product/banana">Cavendish Banana</a>
+        <a href="/product/babybanana">Baby Banana</a>
+        <a href="/product/nendranbanana">Nendran Banana</a>
+        <a href="/product/redbanana">Red Banana</a>
+      </div>
+    </div>
+    <a href="/countries">COUNTRIES</a>
+    <a href="/awards">AWARDS</a>
+    <a href="/team">OUR TEAM</a>
+    <a href="/contact">CONTACT US</a>
+  </div>
 </nav>
 
-
 <!-- AWARDS SECTION -->
+<div class="awards-page">
 
-<section id="awards" class="gallery-section">
+  <h2>Certifications & Awards</h2>
 
-<div class="section-header">
-<h2>Certifications & Awards</h2>
-</div>
-
-<div class="awards-shell">
-
-<button class="awards-btn left" onclick="moveAwards(-1)">‹</button>
-
-<div class="awards-viewport">
-<div class="awards-container" id="awardsSlider">
-
-<img src="{{ url_for('static', filename='images/certificate1.webp') }}" onclick="openGalleryModal(this)">
-
-<img src="{{ url_for('static', filename='images/certificate2.webp') }}" onclick="openGalleryModal(this)">
-
-<img src="{{ url_for('static', filename='images/certificate3.webp') }}" onclick="openGalleryModal(this)">
-
-<img src="{{ url_for('static', filename='images/certificate4.webp') }}" onclick="openGalleryModal(this)">
+  <div class="cert-card-wrap" onclick="openModal(this)">
+    <img src="{{ url_for('static', filename='images/certificate.webp') }}" alt="Certificate">
+    <span class="cert-label">Click to view full size</span>
+  </div>
 
 </div>
-</div>
-
-<button class="awards-btn right" onclick="moveAwards(1)">›</button>
-
-</div>
-
-</section>
-
-
 
 <!-- FLOATING BUTTONS -->
-
 <div class="floating-icons">
-
-<a href="/chatbot" class="float-btn chat-btn" title="Chat with us">
-<i class="fa-solid fa-robot"></i>
-</a>
-
-<a href="https://wa.me/917397612015" target="_blank" class="float-btn whatsapp-btn" title="WhatsApp us">
-<i class="fa-brands fa-whatsapp"></i>
-</a>
-
+  <a href="https://chatbot-e99e.onrender.com" class="float-btn chat-btn" title="Chat with us">
+    <i class="fa-solid fa-robot"></i>
+  </a>
+  <a href="https://wa.me/917397612015" target="_blank" class="float-btn whatsapp-btn" title="WhatsApp us">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
 </div>
-
-
 
 <!-- MODAL -->
-
 <div id="galleryModal">
-
-<button class="gallery-back" onclick="closeGallery()">
-<span class="arrow">←</span>
-<span>Back to Awards</span>
-</button>
-
-<img id="galleryModalImg">
-
+  <button class="modal-close-btn" onclick="closeModal()">✕</button>
+  <img id="galleryModalImg" src="" alt="Certificate Full View">
 </div>
 
+<script>
+function openModal(card) {
+  const img = card.querySelector("img");
+  document.getElementById("galleryModalImg").src = img.src;
+  document.getElementById("galleryModal").classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  document.getElementById("galleryModal").classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") closeModal();
+});
+
+document.getElementById("galleryModal").addEventListener("click", function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
 
 <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
 
 </body>
-
 </html>

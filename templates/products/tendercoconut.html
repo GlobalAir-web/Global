@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shastika Global | Premium Tender Coconut</title>
+    <title>Global Air Tech | Premium Tender Coconut</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
      <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -13,8 +13,7 @@
     font-family: 'Cinzel', serif;
 }
         body { 
-            <body style="background:url('{{ url_for('static', filename='images/background.webp') }}') no-repeat center center fixed; background-size:cover;"> 
-            no-repeat center center fixed; 
+            background: url('{{ url_for('static', filename='images/background.webp') }}') no-repeat center center fixed; 
             background-size: cover; 
             background-color: #001f3f; 
         }
@@ -80,7 +79,6 @@ select.custom-input option:checked {
     background-color: rgba(255, 255, 255, 0.15);
 }
 
-
         .custom-input:focus { border-color: #4CAF50; background-color: rgba(255, 255, 255, 0.1); }
 
         /* 3. CONTENT HIGHLIGHTS */
@@ -104,14 +102,113 @@ select.custom-input option:checked {
             right: -25px;
             z-index: 50;
         }
+        
+        @media (max-width: 768px) {
+            body {
+                padding-top: 0;
+            }
+            
+            main {
+                margin-top: 0 !important;
+                padding: 20px 16px !important;
+            }
+            
+            .flex.flex-col.lg\:flex-row {
+                flex-direction: column !important;
+                gap: 20px !important;
+            }
+            
+            .glass-shell-stage {
+                max-width: 100% !important;
+                height: 380px !important;
+                margin: 40px auto 20px !important;
+            }
+            
+            .product-seated {
+                width: 80% !important;
+            }
+            
+            .glass-form-card {
+                padding: 20px !important;
+                margin-top: 20px;
+            }
+            
+            .w-full.lg\:w-5\/12 {
+                width: 100% !important;
+            }
+            
+            .w-full.lg\:w-7\/12 {
+                width: 100% !important;
+            }
+            
+            .back-btn {
+                top: 140px !important;
+                left: 16px !important;
+                padding: 8px 12px !important;
+                font-size: 0.75rem !important;
+                z-index: 1000;
+            }
+            
+            .floating-icons {
+                bottom: 100px !important;
+                right: 12px !important;
+            }
+            
+            .float-btn {
+                width: 48px !important;
+                height: 48px !important;
+                font-size: 20px !important;
+            }
+            
+            .navbar {
+                position: sticky;
+                top: 0;
+                z-index: 999;
+            }
+            
+            .text-7xl, .text-9xl {
+                font-size: 2.5rem !important;
+            }
+            
+            .text-6xl, .text-8xl {
+                font-size: 1.8rem !important;
+            }
+            
+            .grid.grid-cols-1.md\:grid-cols-2 {
+                grid-template-columns: 1fr !important;
+                gap: 16px !important;
+            }
+            
+            .highlight-card {
+                padding: 1rem !important;
+            }
+            
+            h1 {
+                font-size: 1.5rem !important;
+                margin-bottom: 12px !important;
+            }
+            
+            .custom-input {
+                padding: 10px 12px !important;
+                font-size: 0.85rem !important;
+            }
+            
+            button[type="submit"] {
+                padding: 12px !important;
+                font-size: 0.8rem !important;
+            }
+        }
+        .logo-spin { animation: spin 8s linear infinite; }
+        .badge-spin { animation: spin 20s linear infinite; }
     </style>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
 </head>
 <body class="inner-page">
 <nav class="navbar">
     <a href="#" class="logo-container">
-        <img src="{{ url_for('static', filename='images/logo.webp') }}"loading="lazy">
-        <span>SHASTIKA</span>
+  <img src="{{ url_for('static', filename='images/Global_logo.webp') }}">
+  <span class="logo-text">GLOBAL AIR TECH</span>
+</a>
     </a>
     <div class="menu-toggle" aria-label="Open Menu">☰</div>
     <div class="nav-links">
@@ -137,21 +234,20 @@ select.custom-input option:checked {
     <a href="/product/redbanana">Red Banana</a>
   </div>
 </div>
-
         <a href="/countries">COUNTRIES</a>
         <a href="/awards">AWARDS</a>
         <a href="/objectives">OBJECTIVES</a>
         <a href="/team">OUR TEAM</a>
         <a href="/contact">CONTACT US</a>
         <a href="/gallery">GALLERY</a>
-
     </div>
   </nav>
-    <nav class="p-6 max-w-7xl mx-auto flex justify-between items-center relative z-50">
-        <div class="text-2xl font-black tracking-tighter uppercase">
-             <span class="font-light text-green-300 italic"></span>
-        </div>
-    </nav>
+
+  <!-- BACK BUTTON - FIXED POSITION -->
+  <a href="/home" style="position: fixed; top: 24px; left: 24px; z-index: 9999; background: linear-gradient(to right, #16a34a, #22c55e); padding: 12px 24px; border-radius: 999px; color: white; font-weight: bold; display: flex; align-items: center; gap: 12px; text-decoration: none; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3); transition: all 0.3s ease;">
+    <i class="fas fa-chevron-left" style="font-size: 20px;"></i>
+    <span style="font-size: 18px;">Back</span>
+  </a>
 
     <main class="max-w-7xl mx-auto px-6 py-12">
         <div class="flex flex-col lg:flex-row items-start gap-16 lg:gap-24">
@@ -161,15 +257,15 @@ select.custom-input option:checked {
                     <img src="{{ url_for('static', filename='images/tendercoconut-pd.webp') }}"  alt="Tender Coconut" class="product-seated animate-float z-10 drop-shadow-[0_25px_25px_rgba(0,0,0,0.6)]">
                     <div class="badge-anchor">
                         <div class="relative w-40 h-40 flex items-center justify-center">
-                            <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full animate-[spin_20s_linear_infinite]">
+                            <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full badge-spin">
                                 <path id="badgePath" d="M 50, 50 m -35, 0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" fill="transparent"/>
                                 <text class="fill-white font-bold uppercase tracking-[0.2em] text-[8px]">
-                                    <textPath xlink:href="#badgePath">SHASTIKA GLOBAL IMPEX PRIVATE LTD • </textPath>
+                                    <textPath xlink:href="#badgePath">GLOBAL AIR TECH EXPORTS • </textPath>
                                 </text>
                             </svg>
                             <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center p-3 shadow-2xl z-10">
-                                <div class="w-full h-full animate-[spin_8s_linear_infinite]">
-                                    <img src="{{ url_for('static', filename='images/logo.webp') }}" class="w-full h-full object-contain scale-110" alt="Logo">
+                                <div class="w-full h-full logo-spin">
+                                    <img src="{{ url_for('static', filename='images/Global_logo.webp') }}" class="w-full h-full object-contain scale-110" alt="Logo">
                                 </div>
                             </div>
                         </div>
@@ -180,7 +276,6 @@ select.custom-input option:checked {
                     <h2 class="text-xl font-bold text-green-400 uppercase tracking-widest mb-6 text-center">Bulk Inquiry</h2>
                     <form class="space-y-4" onsubmit="submitEnquiryForm(event)">
 <input type="hidden" name="product" value="Tender Coconut">
-
                         <input type="text" name="name" placeholder="Full Name *(required)" class="custom-input">
                             <select id="countrySelect" name="country" class="custom-input" required>
     <option value="">Select Country *</option>
@@ -189,7 +284,6 @@ select.custom-input option:checked {
     <input type="text" id="countryCode" name="country_code" placeholder="+Code" class="custom-input w-28" readonly required>
     <input type="tel" name="phone" placeholder="Phone Number *" class="custom-input flex-1" required>
 </div>
-
                         <input type="email" name="email" placeholder="Email Address" class="custom-input">
                         <button type="submit"  class="w-full bg-gradient-to-r from-green-500 to-green-600 py-4 rounded-xl font-black uppercase tracking-widest hover:scale-[1.01] transition-transform">Send Enquiry</button>
                     </form>
@@ -203,12 +297,11 @@ select.custom-input option:checked {
                         Tender <br> <span class="text-green-300 italic font-serif text-6xl lg:text-8xl">Coconut</span>
                     </h1>
                     <p class="max-w-2xl text-sm md:text-base leading-relaxed text-white">
-    <b>Shastika Global’s Premium Tender Coconuts are harvested at the optimal young stage to deliver
+    <b> Global Air Tech's Premium Tender Coconuts are harvested at the optimal young stage to deliver
     naturally refreshing water and soft, jelly-like kernel. Carefully selected and hygienically
     handled, these coconuts maintain superior freshness, natural sweetness, and nutritional value,
     making them highly suitable for export to health-conscious and beverage-focused international markets. </b>
 </p>
-
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -264,83 +357,39 @@ select.custom-input option:checked {
                 </div>
             </div>
         </div>
+
         <!-- FLOATING ACTION BUTTONS -->
-<div class="floating-icons">
-
-  <!-- Chatbot -->
-  <a href="/chatbot" class="float-btn chat-btn" title="Chat with us">
-    <i class="fa-solid fa-robot"></i>
-  </a>
-
-  <!-- WhatsApp -->
-  <a href="https://wa.me/917397612015" target="_blank" class="float-btn whatsapp-btn" title="WhatsApp us">
-    <i class="fa-brands fa-whatsapp"></i>
-  </a>
-
-</div>
+        <div class="floating-icons">
+          <a href="https://chatbot-e99e.onrender.com" class="float-btn chat-btn" title="Chat with us">
+            <i class="fa-solid fa-robot"></i>
+          </a>
+          <a href="https://wa.me/917397612015" target="_blank" class="float-btn whatsapp-btn" title="WhatsApp us">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
     </main>
+
      <script>
 const countries = {
-  "Afghanistan": "+93",
-  "Albania": "+355",
-  "Algeria": "+213",
-  "Argentina": "+54",
-  "Australia": "+61",
-  "Austria": "+43",
-  "Bangladesh": "+880",
-  "Belgium": "+32",
-  "Brazil": "+55",
-  "Canada": "+1",
-  "China": "+86",
-  "Denmark": "+45",
-  "Egypt": "+20",
-  "Finland": "+358",
-  "France": "+33",
-  "Germany": "+49",
-  "Greece": "+30",
-  "Hong Kong": "+852",
-  "India": "+91",
-  "Indonesia": "+62",
-  "Ireland": "+353",
-  "Israel": "+972",
-  "Italy": "+39",
-  "Japan": "+81",
-  "Kenya": "+254",
-  "Kuwait": "+965",
-  "Malaysia": "+60",
-  "Maldives": "+960",
-  "Mexico": "+52",
-  "Netherlands": "+31",
-  "New Zealand": "+64",
-  "Nigeria": "+234",
-  "Norway": "+47",
-  "Oman": "+968",
-  "Pakistan": "+92",
-  "Philippines": "+63",
-  "Poland": "+48",
-  "Portugal": "+351",
-  "Qatar": "+974",
-  "Russia": "+7",
-  "Saudi Arabia": "+966",
-  "Singapore": "+65",
-  "South Africa": "+27",
-  "South Korea": "+82",
-  "Spain": "+34",
-  "Sri Lanka": "+94",
-  "Sweden": "+46",
-  "Switzerland": "+41",
-  "Thailand": "+66",
-  "Turkey": "+90",
-  "UAE": "+971",
-  "UK": "+44",
-  "USA": "+1",
-  "Vietnam": "+84"
+  "Afghanistan": "+93", "Albania": "+355", "Algeria": "+213", "Argentina": "+54",
+  "Australia": "+61", "Austria": "+43", "Bangladesh": "+880", "Belgium": "+32",
+  "Brazil": "+55", "Canada": "+1", "China": "+86", "Denmark": "+45",
+  "Egypt": "+20", "Finland": "+358", "France": "+33", "Germany": "+49",
+  "Greece": "+30", "Hong Kong": "+852", "India": "+91", "Indonesia": "+62",
+  "Ireland": "+353", "Israel": "+972", "Italy": "+39", "Japan": "+81",
+  "Kenya": "+254", "Kuwait": "+965", "Malaysia": "+60", "Maldives": "+960",
+  "Mexico": "+52", "Netherlands": "+31", "New Zealand": "+64", "Nigeria": "+234",
+  "Norway": "+47", "Oman": "+968", "Pakistan": "+92", "Philippines": "+63",
+  "Poland": "+48", "Portugal": "+351", "Qatar": "+974", "Russia": "+7",
+  "Saudi Arabia": "+966", "Singapore": "+65", "South Africa": "+27",
+  "South Korea": "+82", "Spain": "+34", "Sri Lanka": "+94", "Sweden": "+46",
+  "Switzerland": "+41", "Thailand": "+66", "Turkey": "+90", "UAE": "+971",
+  "UK": "+44", "USA": "+1", "Vietnam": "+84"
 };
 
 const countrySelect = document.getElementById("countrySelect");
 const countryCodeInput = document.getElementById("countryCode");
 
-/* Populate dropdown */
 Object.keys(countries).forEach(country => {
     const option = document.createElement("option");
     option.value = country;
@@ -348,16 +397,13 @@ Object.keys(countries).forEach(country => {
     countrySelect.appendChild(option);
 });
 
-/* Auto-fill country code */
 countrySelect.addEventListener("change", function () {
     countryCodeInput.value = countries[this.value] || "";
 });
-/* ================= PRODUCT ENQUIRY SUBMIT ================= */
+
 function submitEnquiryForm(e){
   e.preventDefault();
-
   const form = e.target;
-
   fetch("/submit_enquiry", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

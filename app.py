@@ -1,31 +1,66 @@
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for, abort
 from pymongo import MongoClient
+from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
 import os
+from dotenv import load_dotenv
+from datetime import datetime
+
+# Load environment variables from .env file
+load_dotenv()
 
 # ==============================
 # APP CONFIG
 # ==============================
 
 app = Flask(__name__, static_folder="static", template_folder="templates")
-app.secret_key = os.getenv("FLASK_SECRET_KEY", "SHASTIKA_ADMIN_PANEL_KEY_2025")
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
+
+# ==============================
+# DATABASE CONFIGURATION
+# ==============================
+
+MONGO_URI = os.environ["MONGO_URI"]
+
+client = None
+db = None
+contact_collection = None
+enquiry_collection = None
 
 # ==============================
 # MONGODB CONNECTION
 # ==============================
 
-MONGO_URI = os.getenv(
-    "MONGO_URI",
-    "mongodb+srv://shastikaAdmin:3mlwFIzs28o9cpT2@shastika.uruv1ox.mongodb.net/?appName=shastika"
-)
+def connect_to_mongodb():
+    """Initialize MongoDB connection"""
+    global client, db, contact_collection, enquiry_collection
+    try:
+        client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
+        # Verify connection
+        client.admin.command('ping')
+        db = client["shastikaDB"]
 
-client = MongoClient(MONGO_URI)
-db = client["shastikaDB"]
+        contact_collection = db["contact_messages"]
+        enquiry_collection = db["product_enquiries"]
 
-contact_collection = db["contact_messages"]
-enquiry_collection = db["product_enquiries"]
+        print("✓ MongoDB connected successfully")
+        return True
+
+    except (ConnectionFailure, ServerSelectionTimeoutError) as e:
+        print(f"✗ MongoDB connection failed: {e}")
+        raise SystemExit("MongoDB is required. Please check your MONGO_URI and try again.")
+    except Exception as e:
+        print(f"✗ Unexpected error connecting to MongoDB: {e}")
+        raise SystemExit("MongoDB is required. Please check your MONGO_URI and try again.")
+
+# Initialize MongoDB on startup
+print("\n" + "="*50)
+print("DATABASE INITIALIZATION")
+print("="*50)
+connect_to_mongodb()
+print("="*50 + "\n")
 
 # ==============================
-# WEBSITE HOME
+# WEBSITE ROUTES
 # ==============================
 
 @app.route("/")
@@ -59,13 +94,14 @@ def team():
 @app.route("/contact")
 def contact():
     return render_template("contact.html")
+
 @app.route("/location")
 def location():
     return render_template("location.html")
+
 @app.route("/gallery")
 def gallery():
     return render_template("gallery.html")
-
 
 # ==============================
 # DYNAMIC PRODUCT PAGES
@@ -73,9 +109,10 @@ def gallery():
 
 @app.route("/product/<product_name>")
 def product_page(product_name):
+    from jinja2 import TemplateNotFound
     try:
         return render_template(f"products/{product_name}.html")
-    except:
+    except TemplateNotFound:
         abort(404)
 
 # ==============================
@@ -84,17 +121,27 @@ def product_page(product_name):
 
 @app.route("/submit_contact", methods=["POST"])
 def submit_contact():
-    data = request.json
+    try:
+        data = request.json
+        name = data.get("name")
+        email = data.get("email")
+        phone = data.get("phone")
+        subject = data.get("subject")
+        message = data.get("message")
 
-    contact_collection.insert_one({
-        "name": data.get("name"),
-        "email": data.get("email"),
-        "phone": data.get("phone"),
-        "subject": data.get("subject"),
-        "message": data.get("message")
-    })
+        contact_collection.insert_one({
+            "name": name,
+            "email": email,
+            "phone": phone,
+            "subject": subject,
+            "message": message,
+            "created_at": datetime.utcnow()
+        })
 
-    return jsonify({"status": "success"})
+        return jsonify({"status": "success"})
+    except Exception as e:
+        print(f"Error inserting contact: {e}")
+        return jsonify({"status": "error", "message": "An internal error occurred"}), 500
 
 # ==============================
 # PRODUCT ENQUIRY API
@@ -102,17 +149,27 @@ def submit_contact():
 
 @app.route("/submit_enquiry", methods=["POST"])
 def submit_enquiry():
-    data = request.json
+    try:
+        data = request.json
+        product = data.get("product")
+        name = data.get("name")
+        country = data.get("country")
+        phone = data.get("phone")
+        email = data.get("email")
 
-    enquiry_collection.insert_one({
-        "product": data.get("product"),
-        "name": data.get("name"),
-        "country": data.get("country"),
-        "phone": data.get("phone"),
-        "email": data.get("email")
-    })
+        enquiry_collection.insert_one({
+            "product": product,
+            "name": name,
+            "country": country,
+            "phone": phone,
+            "email": email,
+            "created_at": datetime.utcnow()
+        })
 
-    return jsonify({"status": "success"})
+        return jsonify({"status": "success"})
+    except Exception as e:
+        print(f"Error inserting enquiry: {e}")
+        return jsonify({"status": "error", "message": "An internal error occurred"}), 500
 
 # ==============================
 # ADMIN LOGIN
@@ -122,8 +179,8 @@ def submit_enquiry():
 def admin_login():
     data = request.json
 
-    ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "admin@shastika.com")
-    ADMIN_PASS = os.getenv("ADMIN_PASS", "Admin@123")
+    ADMIN_EMAIL = os.environ["ADMIN_EMAIL"]
+    ADMIN_PASS = os.environ["ADMIN_PASS"]
 
     if data.get("email") == ADMIN_EMAIL and data.get("password") == ADMIN_PASS:
         session["admin"] = True
@@ -137,9 +194,6 @@ def admin_login():
 
 @app.route("/admin")
 def admin_panel():
-    if not session.get("admin"):
-        return render_template("admin.html")  
-        # Shows login screen first
     return render_template("admin.html")
 
 # ==============================
@@ -151,34 +205,44 @@ def admin_messages():
     if not session.get("admin"):
         return jsonify([]), 401
 
-    msgs = contact_collection.find().sort("_id", -1)
-
-    return jsonify([
-        {
-            "name": m["name"],
-            "email": m["email"],
-            "phone": m["phone"],
-            "subject": m["subject"],
-            "message": m["message"]
-        } for m in msgs
-    ])
+    try:
+        msgs = contact_collection.find().sort("_id", -1)
+        messages = [
+            {
+                "name": m["name"],
+                "email": m["email"],
+                "phone": m.get("phone", ""),
+                "subject": m.get("subject", ""),
+                "message": m["message"],
+                "created_at": m.get("created_at", "").isoformat() if m.get("created_at") else ""
+            } for m in msgs
+        ]
+        return jsonify(messages)
+    except Exception as e:
+        print(f"Error fetching messages: {e}")
+        return jsonify([]), 500
 
 @app.route("/admin/enquiries")
 def admin_enquiries():
     if not session.get("admin"):
         return jsonify([]), 401
 
-    enqs = enquiry_collection.find().sort("_id", -1)
-
-    return jsonify([
-        {
-            "product": e["product"],
-            "name": e["name"],
-            "country": e["country"],
-            "phone": e["phone"],
-            "email": e["email"]
-        } for e in enqs
-    ])
+    try:
+        enqs = enquiry_collection.find().sort("_id", -1)
+        enquiries = [
+            {
+                "product": e["product"],
+                "name": e["name"],
+                "country": e.get("country", ""),
+                "phone": e.get("phone", ""),
+                "email": e["email"],
+                "created_at": e.get("created_at", "").isoformat() if e.get("created_at") else ""
+            } for e in enqs
+        ]
+        return jsonify(enquiries)
+    except Exception as e:
+        print(f"Error fetching enquiries: {e}")
+        return jsonify([]), 500
 
 # ==============================
 # ADMIN LOGOUT
@@ -202,4 +266,4 @@ def page_not_found(e):
 # ==============================
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.getenv("DEBUG", "False") == "True")
